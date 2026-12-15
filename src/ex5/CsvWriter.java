@@ -1,44 +1,53 @@
+
 package ex5;
 
 public class CsvWriter {
-	public CsvWriter() {
-	}
 
 	public void write(String[][] lines) {
-		for (int i = 0; i < lines.length; i++)
-			writeLine(lines[i]);
-	}
-
-	private void writeLine(String[] fields) {
-		if (fields.length == 0)
-			System.out.println();
-		else {
-			writeField(fields[0]);
-
-			for (int i = 1; i < fields.length; i++) {
-				System.out.print(",");
-				writeField(fields[i]);
-			}
-			System.out.println();
+		for (String[] line : lines) {
+			System.out.println(formatLine(line));
 		}
 	}
 
-	private void writeField(String field) {
-		if (field.indexOf(',') != -1 || field.indexOf('\"') != -1)
-			writeQuoted(field);
-		else
-			System.out.print(field);
+	private String formatLine(String[] fields) {
+		StringBuilder result = new StringBuilder();
+
+		for (int i = 0; i < fields.length; i++) {
+			if (i > 0) {
+				result.append(",");
+			}
+
+			result.append(formatField(fields[i]));
+		}
+
+		return result.toString();
 	}
 
-	private void writeQuoted(String field) {
-		System.out.print('\"');
+	private String formatField(String field) {
+		if (field.indexOf(',') != -1 || field.indexOf('"') != -1) {
+			return formatQuotedField(field);
+		}
+
+		return field;
+	}
+
+	private String formatQuotedField(String field) {
+		StringBuilder result = new StringBuilder();
+
+		result.append('"');
+
 		for (int i = 0; i < field.length(); i++) {
 			char c = field.charAt(i);
-			if (c == '\"')
-				System.out.print("\"\"");
-			else
-				System.out.print(c);
+
+			if (c == '"') {
+				result.append("\"\"");
+			} else {
+				result.append(c);
+			}
 		}
-		System.out.print('\"');
+
+		result.append('"');
+
+		return result.toString();
 	}
 }
