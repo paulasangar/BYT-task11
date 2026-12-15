@@ -1,3 +1,4 @@
+
 package ex3;
 
 public class Expression {
@@ -23,18 +24,38 @@ public class Expression {
 
 	public int evaluate() {
 		switch (op) {
-		case 'c':
-			return constant;
-		case '+':
-			return left.evaluate() + right.evaluate();
-		case '-':
-			return left.evaluate() - right.evaluate();
-		case '*':
-			return left.evaluate() * right.evaluate();
-		case '/':
-			return left.evaluate() / right.evaluate();
-		default:
-			throw new IllegalStateException();
+			case 'c':
+				return evaluateConstant();
+			case '+':
+				return evaluateAddition();
+			case '-':
+				return evaluateSubtraction();
+			case '*':
+				return evaluateMultiplication();
+			case '/':
+				return evaluateDivision();
+			default:
+				throw new IllegalStateException("Unknown operator: " + op);
 		}
+	}
+
+	private int evaluateConstant() {
+		return constant;
+	}
+
+	private int evaluateAddition() {
+		return left.evaluate() + right.evaluate();
+	}
+
+	private int evaluateSubtraction() {
+		return left.evaluate() - right.evaluate();
+	}
+
+	private int evaluateMultiplication() {
+		return left.evaluate() * right.evaluate();
+	}
+
+	private int evaluateDivision() {
+		return left.evaluate() / right.evaluate();
 	}
 }
